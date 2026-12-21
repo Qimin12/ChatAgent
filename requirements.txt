@@ -1,0 +1,9 @@
+# 真实模型适配层：DeepSeek 兼容 OpenAI SDK，使用 base_url="https://api.deepseek.com"
+openai>=1.0,<3
+
+# 工具参数的 JSON Schema 校验
+jsonschema>=4.18,<5
+
+# 自动化测试：默认离线运行假模型，不需要 API Key
+pytest>=8,<10
+
