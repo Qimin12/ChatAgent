@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 本地排查/权限修复记录（不属于源码）
+.acl-recovery/
+
+# ChatAgent 本地运行数据与测试临时目录
+data/
+.pytest-work/
+.pytest-tmp/
+pytest-cache-files-*/
+pytest-out.txt
+pytest-err.txt
+
+# IDE 本地配置
+.idea/
