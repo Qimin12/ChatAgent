@@ -1,5 +1,8 @@
-# 真实模型适配层：DeepSeek 兼容 OpenAI SDK，使用 base_url="https://api.deepseek.com"
-openai>=1.0,<3
+# 真实模型适配层：DeepSeek 兼容 OpenAI SDK，默认 base_url="https://api.deepseek.com"
+openai>=1.0,<4
+
+# 读取 .env（chatagent/config.py 使用 python-dotenv 的 dotenv_values）
+python-dotenv>=1.0,<2
 
 # 工具参数的 JSON Schema 校验
 jsonschema>=4.18,<5
@@ -7,3 +10,5 @@ jsonschema>=4.18,<5
 # 自动化测试：默认离线运行假模型，不需要 API Key
 pytest>=8,<10
 
+# 测试里构造 openai SDK 的异常对象（openai 不一定会把 httpx 带进来）
+httpx>=0.27,<1
