@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatAgent · 最小 Agent Runtime</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>ChatAgent</h1>
+        <p>自实现的最小 Agent Runtime</p>
+      </div>
+      <button id="new-session" class="btn primary" type="button">＋ 新建会话</button>
+      <nav aria-label="会话列表">
+        <ul id="session-list" class="session-list"></ul>
+      </nav>
+      <p class="hint">
+        不同会话的历史与待办相互隔离。<br>
+        新开一个浏览器窗口并选另一个会话，就是“两个窗口”。
+      </p>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-header">
+        <div>
+          <h2 id="session-title">正在加载…</h2>
+          <code id="session-id"></code>
+        </div>
+        <button id="toggle-panel" class="btn ghost" type="button" aria-controls="side-panel">Trace / 待办</button>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <form id="composer" class="composer">
+        <textarea id="input" rows="2" placeholder="输入消息，Enter 发送，Shift+Enter 换行" autocomplete="off"></textarea>
+        <button id="send" class="btn primary" type="submit">发送</button>
+      </form>
+    </main>
+
+    <aside id="side-panel" class="side-panel">
+      <section>
+        <h3>当前待办 <span id="todo-count" class="count"></span></h3>
+        <ul id="todo-list" class="todo-list"></ul>
+      </section>
+      <section>
+        <h3>最近 Run</h3>
+        <div id="run-list" class="run-list"></div>
+      </section>
+      <section class="trace-section">
+        <h3>Trace <span id="trace-run" class="count"></span></h3>
+        <pre id="trace-view" class="trace-view">点击一次 Run 查看 Trace</pre>
+      </section>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
